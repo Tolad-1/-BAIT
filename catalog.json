@@ -1,16 +1,16 @@
 {
   "items": [
     {
-      "name": "BAIT-001: Bottled Water (24-Pack)",
-      "description": "Case of 24 bottles of drinking water. Price: $6.00 per case. Minimum order: 1 case. Lead time: 1 business day. To order, specify product ID BAIT-001 and the number of cases requested."
+      "name": "MPFN-001: Dairy Cattle Feed",
+      "description": "Formulated animal feed designed to support dairy cattle nutrition, milk production, and herd performance. Available for bulk orders. Pricing and lead times are provided upon request. To order, specify product ID MPFN-001, required quantity in tons, and nutritional requirements."
     },
     {
-      "name": "BAIT-002: Granola Bars (12-Pack)",
-      "description": "Box containing 12 granola bars. Price: $8.00 per box. Minimum order: 1 box. Lead time: 2 business days. To order, specify product ID BAIT-002 and the number of boxes requested."
+      "name": "MPFN-002: Swine Feed",
+      "description": "Grain-based animal feed formulated to support swine growth and nutritional requirements. Available for bulk orders. Pricing and lead times are provided upon request. To order, specify product ID MPFN-002, required quantity in tons, and nutritional requirements."
     },
     {
-      "name": "BAIT-003: Disposable Coffee Cups (50-Pack)",
-      "description": "Pack of 50 disposable paper coffee cups. Price: $10.00 per pack. Minimum order: 1 pack. Lead time: 2 business days. To order, specify product ID BAIT-003 and the number of packs requested."
+      "name": "MPFN-003: Poultry Feed",
+      "description": "Formulated animal feed designed to support poultry nutrition and production performance. Available for bulk orders. Pricing and lead times are provided upon request. To order, specify product ID MPFN-003, required quantity in tons, and nutritional requirements."
     }
   ]
 }
