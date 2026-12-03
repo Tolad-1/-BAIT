@@ -1,7 +1,7 @@
 Pillar, Owner, Metric, incumbent_value, our_value, target, real_company, source_url, as_of
 
-Source,Blake Osbahr,source cycle time,days,incumbent_value,our_value,target,Emirates Flight Catering,https://procurementmag.com/news/how-fairmarkit-is-powering-total-agentic-sourcing,2026-06-11
+Source,Blake Osbahr,source cycle time,incumbent_value, our_value,target, target, Emirates Flight Catering, https://procurementmag.com/news/how-fairmarkit-is-powering-total-agentic-sourcing,2026-06-11
 
-Make,Izzy,Yield,%,incumbent_value,our_value,95,Olam_Food_Ingredients,https://www.processingmagazine.com/process-control-automation/article/21277277/braincube-case-study-food-and-beverage-increases-throughput-yield-by-implementing-smart-iot-platform?,2022-08-29
+Make,Izzy,Yield %,incumbent_value, our_value, 95, Olam_Food_Ingredients,https://www.processingmagazine.com/process-control-automation/article/21277277/braincube-case-study-food-and-beverage-increases-throughput-yield-by-implementing-smart-iot-platform?,2022-08-29
 
 Return, Abby, Return Cycle Time, 7.56 days, 5.23 day,7 days, Fellows Coffee, https://www.aftership.com/customers/fellow?utm_source=chatgpt.com, 2026-12-1
