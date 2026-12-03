@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPFN | Supply Chain Performance Dashboard</title>
+
+<style>
+  :root {
+    --green: #193c2e;
+    --light-green: #e8f2eb;
+    --gold: #c4a45d;
+    --gray: #64748b;
+    --background: #f4f6f4;
+    --border: #dce3de;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: #24332b;
+    line-height: 1.5;
+  }
+
+  header {
+    background: var(--green);
+    color: white;
+    padding: 36px 20px;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  header h1 {
+    margin: 10px 0;
+    font-size: 32px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .back {
+    color: white;
+    text-decoration: none;
+  }
+
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .summary-card, .metric-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .summary-number {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--green);
+  }
+
+  .metric-card {
+    margin-bottom: 20px;
+    scroll-margin-top: 20px;
+  }
+
+  .pillar {
+    color: var(--gray);
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .value-box {
+    background: #f4f6f4;
+    padding: 14px;
+    border-radius: 8px;
+  }
+
+  .value-box strong {
+    display: block;
+    font-size: 24px;
+  }
+
+  .label {
+    color: var(--gray);
+    font-size: 13px;
+  }
+
+  .status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .good {
+    background: #e1f3e5;
+    color: #21683a;
+  }
+
+  .bad {
+    background: #fce7e7;
+    color: #a12525;
+  }
+
+  .pending {
+    background: #eeeeee;
+    color: #666666;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 80px;
+    gap: 10px;
+    align-items: center;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+
+  .bar-track {
+    background: #edf0ed;
+    height: 18px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .source {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 15px;
+    font-size: 13px;
+    color: var(--gray);
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: #21683a;
+  }
+
+  .error {
+    color: #a12525;
+    background: #fce7e7;
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  footer {
+    color: var(--gray);
+    font-size: 13px;
+    text-align: center;
+    padding: 25px;
+  }
+
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 24px;
+    }
+
+    .values {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="../index.html">
+      &larr; Back to MPFN Storefront
+    </a>
+
+    <p class="eyebrow">
+      Minnesota Precision Feed Network
+    </p>
+
+    <h1>Supply Chain Performance Dashboard</h1>
+
+    <p>
+      SCOR performance metrics and competitive benchmarking
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p>
+    This dashboard compares MPFN's supply chain performance
+    against real-company benchmarks and internal targets.
+  </p>
+
+  <section class="summary">
+
+    <div class="summary-card">
+      <span class="label">SCOR Pillars Reported</span>
+      <span class="summary-number" id="pillar-count">--</span>
+    </div>
+
+    <div class="summary-card">
+      <span class="label">Complete Metrics</span>
+      <span class="summary-number" id="complete-count">--</span>
+    </div>
+
+    <div class="summary-card">
+      <span class="label">Targets Achieved</span>
+      <span class="summary-number" id="target-count">--</span>
+    </div>
+
+  </section>
+
+  <h2>Performance by SCOR Pillar</h2>
+
+  <div id="dashboard">
+    Loading performance metrics...
+  </div>
+
+</main>
+
+<footer>
+  Minnesota Precision Feed Network |
+  OPMT 375 Supply Lab |
+  Data source: dashboard/metrics.csv
+</footer>
+
+<script>
+
+// Parse CSV data, including quoted fields and empty cells.
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+
+  text = text.replace(/^\uFEFF/, "");
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+
+    if (char === '"') {
+      if (quoted && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (char === "," && !quoted) {
+      row.push(field.trim());
+      field = "";
+    } else if (char === "\n" && !quoted) {
+      row.push(field.trim());
+
+      if (row.some(value => value !== "")) {
+        rows.push(row);
+      }
+
+      row = [];
+      field = "";
+    } else if (char !== "\r" || quoted) {
+      field += char;
+    }
+  }
+
+  if (quoted) {
+    throw new Error("CSV contains an unclosed quotation mark.");
+  }
+
+  row.push(field.trim());
+
+  if (row.some(value => value !== "")) {
+    rows.push(row);
+  }
+
+  if (rows.length === 0) {
+    throw new Error("The CSV file is empty.");
+  }
+
+  const headers = rows.shift().map(
+    header => header.toLowerCase()
+  );
+
+  const required = [
+    "pillar", "owner", "metric", "unit",
+    "incumbent_value", "our_value", "target",
+    "real_company", "source_url", "as_of"
+  ];
+
+  if (!required.every(header => headers.includes(header))) {
+    throw new Error("CSV is missing one or more required columns.");
+  }
+
+  return rows.map((values, index) => {
+    if (values.length !== headers.length) {
+      throw new Error(
+        "Incorrect number of columns in data row " + (index + 1)
+      );
+    }
+
+    return Object.fromEntries(
+      headers.map((header, i) => [header, values[i]])
+    );
+  });
+}
+
+// Convert valid measurements into numbers.
+// Missing values remain null instead of becoming zero.
+function numeric(value) {
+  if (!value || !value.trim()) return null;
+
+  const cleaned = value.trim().replace(/,/g, "");
+
+  if (!/^-?\d+(\.\d+)?\s*(%|days?|hours?|minutes?|tons?)?$/i.test(cleaned)) {
+    return null;
+  }
+
+  const number = parseFloat(cleaned);
+  return Number.isFinite(number) ? number : null;
+}
+
+// Display numbers with their appropriate unit.
+function formatValue(value, unit) {
+  const number = numeric(value);
+
+  if (number === null) return "Not available";
+
+  const formatted = number.toLocaleString(
+    "en-US", { maximumFractionDigits: 3 }
+  );
+
+  if (unit === "%") return formatted + "%";
+
+  return formatted + (unit ? " " + unit : "");
+}
+
+// Protect text inserted into HTML.
+function escapeHTML(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]
+  );
+}
+
+// Only allow valid web links for benchmark sources.
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol)
+      ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+// Identify whether higher or lower performance is preferred.
+function direction(metric) {
+  const name = metric.toLowerCase();
+
+  if (/cycle time|lead time|cost|defect|shrink|waste|error/.test(name)) {
+    return "lower";
+  }
+
+  if (/yield|accuracy|quality|service level|on.time|fill rate/.test(name)) {
+    return "higher";
+  }
+
+  return null;
+}
+
+// Compare MPFN performance against its target.
+function targetResult(row) {
+  const ours = numeric(row.our_value);
+  const target = numeric(row.target);
+  const preference = direction(row.metric);
+
+  if (ours === null || target === null || !preference) {
+    return null;
+  }
+
+  return preference === "lower"
+    ? ours <= target
+    : ours >= target;
+}
+
+// Create a comparison chart for each metric.
+function createChart(row) {
+  const data = [
+    {
+      label: "Incumbent",
+      value: numeric(row.incumbent_value),
+      color: "#94a3b8"
+    },
+    {
+      label: "MPFN",
+      value: numeric(row.our_value),
+      color: "#278254"
+    },
+    {
+      label: "Target",
+      value: numeric(row.target),
+      color: "#c4a45d"
+    }
+  ];
+
+  const available = data.filter(item => item.value !== null);
+
+  if (available.length < 2) {
+    return "<p class='label'>Awaiting comparison data.</p>";
+  }
+
+  if (available.some(item => item.value < 0)) {
+    return "<p class='label'>See numeric values above.</p>";
+  }
+
+  const max = Math.max(
+    ...available.map(item => item.value), 1
+  );
+
+  return available.map(item => `
+    <div class="bar-row">
+      <span>${item.label}</span>
+
+      <div class="bar-track">
+        <div class="bar"
+          style="width:${item.value / max * 100}%;
+                 background:${item.color}">
+        </div>
+      </div>
+
+      <span>
+        ${escapeHTML(formatValue(String(item.value), row.unit))}
+      </span>
+    </div>
+  `).join("");
+}
+
+// Create one dashboard card for every CSV row.
+function createCard(row, index) {
+  const result = targetResult(row);
+
+  let status = "Awaiting data";
+  let statusClass = "pending";
+
+  if (result === true) {
+    status = "Target achieved";
+    statusClass = "good";
+  } else if (result === false) {
+    status = "Target not achieved";
+    statusClass = "bad";
+  } else if (
+    numeric(row.our_value) !== null &&
+    numeric(row.target) !== null
+  ) {
+    status = "Target direction not defined";
+  }
+
+  const source = safeURL(row.source_url);
+
+  const anchor = (
+    row.pillar + "-" + row.metric
+  ).toLowerCase().replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  const id = anchor + "-" + (index + 1);
+
+  return `
+    <article class="metric-card" id="${id}">
+
+      <div class="pillar">
+        ${escapeHTML(row.pillar)} |
+        ${escapeHTML(row.owner)}
+      </div>
+
+      <h2>${escapeHTML(row.metric)}</h2>
+
+      <span class="status ${statusClass}">
+        ${status}
+      </span>
+
+      <div class="values">
+
+        <div class="value-box">
+          <span class="label">Incumbent Benchmark</span>
+          <strong>
+            ${escapeHTML(formatValue(row.incumbent_value, row.unit))}
+          </strong>
+        </div>
+
+        <div class="value-box">
+          <span class="label">MPFN Performance</span>
+          <strong>
+            ${escapeHTML(formatValue(row.our_value, row.unit))}
+          </strong>
+        </div>
+
+        <div class="value-box">
+          <span class="label">Target</span>
+          <strong>
+            ${escapeHTML(formatValue(row.target, row.unit))}
+          </strong>
+        </div>
+
+      </div>
+
+      ${createChart(row)}
+
+      <div class="source">
+
+        <p>
+          <strong>Benchmark company:</strong>
+          ${escapeHTML(row.real_company || "Not available")}
+        </p>
+
+        <p>
+          <strong>As of:</strong>
+          ${escapeHTML(row.as_of || "Not available")}
+        </p>
+
+        <p>
+          ${source
+            ? `<a href="${escapeHTML(source)}"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                 View benchmark source
+               </a>`
+            : "Benchmark source not available"}
+        </p>
+
+        <p>
+          <a href="#${id}">Direct link to this metric</a>
+        </p>
+
+      </div>
+
+    </article>
+  `;
+}
+
+// Load and display the team's performance data.
+async function loadDashboard() {
+  const dashboard = document.getElementById("dashboard");
+
+  try {
+
+    // ME: This line reads our team's metrics.csv file.
+    // The CSV is stored in the same dashboard folder
+    // as this HTML file and is our single source of data.
+    const response = await fetch("./metrics.csv", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        "Unable to load metrics.csv (HTTP " +
+        response.status + ")."
+      );
+    }
+
+    const csv = await response.text();
+    const rows = parseCSV(csv);
+
+    // Count the unique SCOR pillars represented.
+    const pillars = new Set(
+      rows.map(row => row.pillar.toLowerCase())
+        .filter(Boolean)
+    );
+
+    // Count metrics with all three measurements available.
+    const complete = rows.filter(row =>
+      numeric(row.incumbent_value) !== null &&
+      numeric(row.our_value) !== null &&
+      numeric(row.target) !== null
+    );
+
+    // Calculate target achievement only for evaluable metrics.
+    const evaluated = rows.filter(
+      row => targetResult(row) !== null
+    );
+
+    const achieved = evaluated.filter(
+      row => targetResult(row) === true
+    );
+
+    document.getElementById("pillar-count").textContent =
+      pillars.size;
+
+    document.getElementById("complete-count").textContent =
+      complete.length + "/" + rows.length;
+
+    document.getElementById("target-count").textContent =
+      evaluated.length
+        ? achieved.length + "/" + evaluated.length
+        : "N/A";
+
+    // Automatically create a card for every teammate's row.
+    dashboard.innerHTML = rows.length
+      ? rows.map(createCard).join("")
+      : "<p>No metrics have been added yet.</p>";
+
+    // Support direct links to individual metrics.
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      document.getElementById(id)?.scrollIntoView();
+    }
+
+  } catch (error) {
+    dashboard.innerHTML =
+      '<p class="error">' +
+      escapeHTML(error.message) +
+      '</p>';
+
+    console.error(error);
+  }
+}
+
+loadDashboard();
+
+</script>
+</body>
+</html>
