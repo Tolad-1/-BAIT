@@ -1,9 +1,9 @@
 {
-  "name": "BAIT",
-  "tagline": "Everyday essentials, supplied simply.",
-  "link": "https://www.fao.org/food-systems/en/",
-  "chain": "Food & Beverage Supply Chain",
-  "about": "BAIT is a food and beverage supply company focused on providing everyday essentials such as bottled water, snacks, and disposable food-service supplies. We specialize in simple ordering, reliable product availability, and efficient distribution.",
+  "name": "Minnesota Precision Feed Network",
+  "tagline": "Precision nutrition. Reliable supply. Stronger agriculture.",
+  "link": "https://www.fao.org/animal-production/en/",
+  "chain": "Minnesota Grain and Animal Feed Supply Chain",
+  "about": "Minnesota Precision Feed Network (MPFN) is a regional animal feed manufacturer focused on transforming agricultural ingredients into nutritionally compliant feed products. We source grain and other ingredients, formulate and manufacture animal feed, and coordinate reliable distribution to regional livestock producers. Our priorities include consistent product quality, ingredient traceability, operational efficiency, and dependable supply.",
   "members": [
     {
       "name": "Tasneem Olad",
@@ -26,5 +26,5 @@
       "role": "Finance Manager"
     }
   ],
-  "how_to_order": "To place an order, visit the Issues tab in our GitHub repository and submit a new issue. Include the product name, product ID, quantity, and requested delivery date. Our team will review the request and confirm the order."
+  "how_to_order": "To place a feed order, visit the Issues tab in our GitHub repository and submit a new issue. Include the product ID, required quantity in tons, livestock type, nutritional requirements, delivery location, and requested delivery date. Our team will review product availability, production capacity, and transportation requirements before confirming the order."
 }
