@@ -1,1 +1,7 @@
+DHL Supply Chain: Connected Control Tower
 
+1. The claim DHL's Connected Control Tower helps businesses improve on-time delivery by giving them better visibility into shipments and allowing them to identify and respond to delays before they become bigger problems.
+
+2. How it works The system mainly improves the flow of information and goods by collecting shipment data, tracking delivery progress, and monitoring whether shipments are arriving on schedule. It captures information such as shipment locations, delivery times, and potential delays, which employees can use to make better decisions and adjust transportation plans. An AI agent could handle part of this work by continuously monitoring shipment updates, identifying unusual delays, and notifying employees when something needs attention. 3. The new constraint
+
+One new constraint is the system's dependence on accurate and up-to-date data. If shipment information is missing, delayed, or incorrect, the control tower could flag the wrong issues or fail to identify actual delivery problems. Employees also need the skills to understand the system's alerts and make the right decisions instead of relying completely on automated recommendations.
