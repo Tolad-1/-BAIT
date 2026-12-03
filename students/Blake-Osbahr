@@ -1,1 +1,8 @@
+he claim
+Automated supplier follow-ups help buyers catch late orders earlier and spend less time chasing delivery updates.
 
+How it works
+It improves the flow of information by tracking each order’s requested delivery date and the date the supplier confirms. An AI agent emails suppliers for missing dates and flags delays so the buyer can decide whether to ask for faster shipping.
+
+The new constraint
+The agent could read “we’re aiming for Friday” as a confirmed date, causing the buyer to miss an order that still needs a follow-up.
