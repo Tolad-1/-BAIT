@@ -1,3 +1,8 @@
+---
+title: Production Yield Optimization
+layout: default
+---
+
 # Production Yield Optimization
 
 **Company:** Minnesota Precision Feed Network (MPFN)  
