@@ -1,1 +1,385 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Yield Optimization | MPFN</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f3;
+            color: #26352b;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        header {
+            background-color: #234b35;
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 10px 0;
+        }
+
+        header p {
+            margin: 5px 0;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #dce4dc;
+        }
+
+        h2 {
+            color: #234b35;
+            margin-top: 0;
+            border-bottom: 2px solid #dce4dc;
+            padding-bottom: 10px;
+        }
+
+        .metadata {
+            background-color: #e7efe8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .metadata p {
+            margin: 4px 0;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .metric-card {
+            background-color: #f0f3ef;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #234b35;
+        }
+
+        .target {
+            background-color: #e0eee2;
+            border: 2px solid #497b50;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #526057;
+        }
+
+        a {
+            color: #28613d;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #234b35;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 0;
+        }
+
+        .button:hover {
+            background-color: #38694b;
+        }
+
+        footer {
+            background-color: #234b35;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <p>Minnesota Precision Feed Network</p>
+    <h1>Production Yield Optimization</h1>
+    <p>MAKE | Digital Twin and AI</p>
+</header>
+
+<main>
+
+    <div class="metadata">
+        <p><strong>Company:</strong> Minnesota Precision Feed Network (MPFN)</p>
+        <p><strong>SCOR Pillar:</strong> MAKE</p>
+        <p><strong>Metric:</strong> Production Yield (%)</p>
+        <p><strong>Target:</strong> 99%</p>
+        <p><strong>Technology:</strong> Digital Twin and AI</p>
+    </div>
+
+    <!-- Element 1: The Claim -->
+
+    <section>
+        <h2>The Claim</h2>
+
+        <p>
+            MPFN targets a production yield of 99% to provide
+            livestock producers with a reliable supply of
+            quality-compliant animal feed while minimizing
+            ingredient waste.
+        </p>
+    </section>
+
+    <!-- Element 2: The Proof -->
+    <!-- These values match the approved team dashboard metrics. -->
+
+    <section>
+        <h2>The Proof</h2>
+
+        <div class="metrics">
+
+            <div class="metric-card">
+                <div class="metric-value">98%</div>
+                <strong>Incumbent Benchmark</strong>
+                <p class="note">Industry reference threshold</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value">96%</div>
+                <strong>MPFN Current</strong>
+                <p class="note">Simulated performance</p>
+            </div>
+
+            <div class="metric-card target">
+                <div class="metric-value">99%</div>
+                <strong>MPFN Target</strong>
+                <p class="note">Proposed performance objective</p>
+            </div>
+
+        </div>
+
+        <p>
+            Production yield measures the percentage of raw
+            material inputs converted into usable,
+            quality-approved finished products.
+        </p>
+
+        <p>
+            MPFN's simulated production yield is currently two
+            percentage points below the published industry
+            reference threshold. Through digital twin technology
+            and AI-enabled production monitoring, MPFN targets
+            a three-percentage-point improvement.
+        </p>
+
+        <p class="note">
+            The incumbent value represents a published poultry
+            feed industry reference threshold rather than
+            measured competitor performance. MPFN's current
+            value is simulated, and its target has not yet
+            been demonstrated.
+        </p>
+
+        <p>
+            <strong>Benchmark source:</strong>
+            PoultryCare — Understanding Feed Mill Yield
+            Percentage and How to Match Industry Standards.
+        </p>
+    </section>
+
+    <!-- Element 3: How It Works -->
+
+    <section>
+        <h2>How It Works</h2>
+
+        <p>
+            A digital twin improves the flow of goods and
+            information by capturing ingredient input weights,
+            finished feed output, equipment settings, and
+            quality inspection results throughout production.
+        </p>
+
+        <p>
+            An AI agent analyzes this data to identify potential
+            yield losses and recommend production adjustments
+            before additional ingredients are wasted.
+            Production operators review these recommendations
+            and implement appropriate adjustments while
+            maintaining nutritional and quality requirements.
+        </p>
+    </section>
+
+    <!-- Element 4: Real-World Example -->
+
+    <section>
+        <h2>Real-World Example</h2>
+
+        <h3>Olam Food Ingredients (ofi)</h3>
+
+        <p>
+            Olam Food Ingredients implemented Braincube's
+            Smart IoT platform and digital twin technology
+            at a chocolate manufacturing facility to identify
+            production inefficiencies and optimize operating
+            conditions.
+        </p>
+
+        <div class="metrics">
+
+            <div class="metric-card">
+                <div class="metric-value">6.5%</div>
+                <strong>Yield Improvement</strong>
+                <p class="note">Over four months</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value">25%</div>
+                <strong>Throughput Improvement</strong>
+                <p class="note">Over one year</p>
+            </div>
+
+        </div>
+
+        <p>
+            This example demonstrates how digital twin technology
+            and AI-enabled production analysis can support
+            manufacturing efficiency in agricultural processing.
+            These reported improvements do not establish that
+            MPFN will achieve equivalent results.
+        </p>
+
+        <p>
+            <strong>Source:</strong>
+            <a href="https://www.processingmagazine.com/process-control-automation/article/21277277/braincube-case-study-food-and-beverage-increases-throughput-yield-by-implementing-smart-iot-platform"
+               target="_blank" rel="noopener noreferrer">
+                Processing Magazine — Food and Beverage
+                Increases Throughput, Yield by Implementing
+                Smart IoT Platform
+            </a>
+        </p>
+    </section>
+
+    <!-- Element 5: The New Constraint -->
+
+    <section>
+        <h2>The New Constraint</h2>
+
+        <p>
+            The system increases MPFN's dependence on accurate
+            production data. Incorrect sensor readings or
+            incomplete quality records could cause the AI agent
+            to recommend inappropriate production adjustments,
+            potentially increasing waste or compromising feed
+            quality.
+        </p>
+
+        <p>
+            MPFN would manage this risk through sensor
+            calibration, data validation, employee oversight,
+            and mandatory finished-product quality approval.
+        </p>
+    </section>
+
+    <!-- Buyer objection addressed during Session 9 -->
+
+    <section>
+        <h2>Buyer Assurance</h2>
+
+        <p>
+            MPFN's 99% production yield is a performance target,
+            not a verified operating result. AI-enabled production
+            monitoring would identify material losses and process
+            deviations, while employees would retain responsibility
+            for validating recommendations and approving
+            finished-feed quality.
+        </p>
+
+        <p>
+            Products would not be released solely to meet yield
+            targets if nutritional or quality requirements were
+            not satisfied.
+        </p>
+    </section>
+
+    <!-- Element 6: Your Signal -->
+    <!-- The data page is stored in the same student folder. -->
+    <!-- The relative link opens the existing corn dashboard. -->
+
+    <section>
+        <h2>Your Signal</h2>
+
+        <h3>Minnesota Corn Production</h3>
+
+        <p>
+            Historical Minnesota corn production provides MPFN
+            with insight into potential ingredient sourcing
+            constraints. Monitoring this data supports production
+            planning, ingredient availability assessments, and
+            manufacturing continuity.
+        </p>
+
+        <p>
+            This signal measures upstream ingredient supply
+            conditions rather than production yield directly.
+        </p>
+
+        <a class="button"
+           href="./mpfn-corn-dashboard-self-contained.html">
+            Explore Minnesota Corn Production Data
+        </a>
+
+        <p class="note">
+            Data source: USDA National Agricultural Statistics
+            Service (NASS), Minnesota Corn for Grain Annual
+            Production, 2015–2025.
+        </p>
+
+        <p>
+            <a href="https://quickstats.nass.usda.gov/results/EE31286B-22C5-3414-AE4C-E855D535F1F1"
+               target="_blank" rel="noopener noreferrer">
+                View Original USDA Data Source
+            </a>
+        </p>
+    </section>
+
+    <!-- Assumes the homepage is located at the repository root. -->
+
+    <a class="button" href="../../index.html">
+        Return to MPFN Homepage
+    </a>
+
+</main>
+
+<footer>
+    <p>Minnesota Precision Feed Network</p>
+    <p>Digital Supply Chain | MAKE Capability</p>
+</footer>
+
+</body>
+</html>
+
