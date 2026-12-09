@@ -1,5 +1,5 @@
 pillar,owner,metric,unit,incumbent_value,our_value,target,real_company,source_url,as_of
-Source,Blake Osbahr,Source Cycle Time,,,,,Emirates Flight Catering,https://procurementmag.com/news/how-fairmarkit-is-powering-total-agentic-sourcing,2026-06-11
+Source,Blake Osbahr,Source Cycle Time,days,60,9,12,Emirates Flight Catering,https://procurementmag.com/news/how-fairmarkit-is-powering-total-agentic-sourcing,2026-06-11
 Make,Izzy,Yield,%,98,96,99,Poultry Feed Industry Benchmark,https://www.poultry.care/blog/understanding-feed-mill-yield-percentage-and-how-to-match-industry-standards?,2025-04-24
 Return,Abby,Return Cycle Time,days,7.56,5.23,7,Fellows Coffee,https://www.aftership.com/customers/fellow?utm_source=chatgpt.com,2026-12-01
 Deliver,Tasneem Olad,On-Time Delivery Rate,%,92.5,99.4,95,DHL Supply Chain,https://pruebas.tyt.com.mx/nota/connected-control-tower-lleva-a-mas-del-99-las-entregas-a-tiempo-de-dhl-supply-chain,2025-04-11
