@@ -1,4 +1,4 @@
-he claim
+The claim
 Automated supplier follow-ups help buyers catch late orders earlier and spend less time chasing delivery updates.
 
 How it works
@@ -6,3 +6,4 @@ It improves the flow of information by tracking each order’s requested deliver
 
 The new constraint
 The agent could read “we’re aiming for Friday” as a confirmed date, causing the buyer to miss an order that still needs a follow-up.
+If the supplier says “we’re aiming for Friday,” the order should stay open for follow-up until the supplier confirms the date.
