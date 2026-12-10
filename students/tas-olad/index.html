@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Farm Labor Readiness | MPFN</title>
+  <title>On-Time Delivery Performance | MPFN</title>
   <style>
     *{box-sizing:border-box}
     body{margin:0;font-family:Arial,sans-serif;background:#f4f6f3;color:#26352b;line-height:1.7}
@@ -36,95 +36,78 @@
 <body>
 <header>
   <p>Minnesota Precision Feed Network</p>
-  <h1>Farm Labor Readiness</h1>
-  <p>DELIVER | Workforce Coverage and Delivery Planning</p>
+  <h1>On-Time Delivery Performance</h1>
+  <p>DELIVER | On-Time Delivery Rate</p>
 </header>
 <main>
   <div class="metadata">
     <p><strong>Company:</strong> Minnesota Precision Feed Network (MPFN)</p>
     <p><strong>SCOR Pillar:</strong> DELIVER</p>
-    <p><strong>Metric:</strong> Labor Coverage (%)</p>
-    <p><strong>Target:</strong> At least 80% of planned workers confirmed</p>
-    <p><strong>Technology:</strong> Staffing-readiness dashboard and manager review</p>
+    <p><strong>Metric:</strong> On-Time Delivery Rate (%)</p>
+    <p><strong>Target:</strong> 98% of deliveries on time</p>
+    <p><strong>Technology:</strong> Delivery tracking, exception review, and freight-capacity planning</p>
   </div>
 
   <section>
     <h2>The Claim</h2>
-    <p>MPFN can identify workforce gaps early enough to arrange qualified coverage or adjust delivery plans for receiving, feed operations, and outbound loading.</p>
+    <p>MPFN tracks the share of deliveries that arrive on time and reviews exceptions to identify opportunities to improve delivery planning and freight capacity.</p>
   </section>
 
   <section>
     <h2>The Proof</h2>
     <div class="metrics" aria-live="polite">
       <div class="metric-card">
-        <div class="metric-value">80%</div>
-        <strong>Planning Benchmark</strong>
-        <p class="note">Reference minimum</p>
+        <div class="metric-value">92%</div>
+        <strong>Incumbent Benchmark</strong>
+        <p class="note">Recorded baseline</p>
       </div>
       <div class="metric-card">
-        <div class="metric-value" id="coverage">--</div>
+        <div class="metric-value">96%</div>
         <strong>MPFN Current</strong>
-        <p class="note">Confirmed / planned workers</p>
+        <p class="note">Recorded current rate</p>
       </div>
       <div class="metric-card target">
-        <div class="metric-value">80%</div>
+        <div class="metric-value">98%</div>
         <strong>MPFN Target</strong>
-        <p class="note">Proposed performance objective</p>
+        <p class="note">Target on-time delivery rate</p>
       </div>
     </div>
-    <p id="status" role="status">Loading labor plan...</p>
+    <p role="status">MPFN's recorded current rate is 96%, against a 98% target.</p>
   </section>
 
   <section>
     <h2>How It Works</h2>
     <ol>
-      <li>Operations maintains planned and confirmed crew counts for each workstream and period.</li>
-      <li>The dashboard calculates aggregate coverage and each workstream's crew gap.</li>
-      <li>Supervisors verify skills, shift availability, safety requirements, and delivery deadlines.</li>
-      <li>Operations assigns qualified coverage or communicates a revised delivery plan.</li>
+      <li>Record each delivery's promised and actual arrival times.</li>
+      <li>Calculate the on-time delivery rate as on-time deliveries divided by total deliveries.</li>
+      <li>Review late deliveries for causes such as capacity, handoffs, or scheduling.</li>
+      <li>Adjust planning and follow up on exceptions against the 98% target.</li>
     </ol>
-    <p class="note">Labor coverage (%) = confirmed workers / planned workers x 100. This ratio does not account for hours, qualifications, absences, productivity, or weather.</p>
+    <p class="note">The 92% incumbent benchmark, 96% current rate, and 98% target are the values recorded for this metric; the external case study is contextual, not the source of these percentages.</p>
   </section>
 
   <section>
     <h2>Real-World Source</h2>
-    <h3>USDA National Agricultural Statistics Service</h3>
-    <p>The USDA NASS Farm Labor publication provides public farm-employment and wage context for agricultural labor planning.</p>
-    <p>USDA labor-market information supports broader operating context; the local staffing plan supplies the worker counts used for delivery-readiness decisions.</p>
-    <p><strong>Source:</strong> <a href="https://esmis.nal.usda.gov/publication/farm-labor" target="_blank" rel="noopener noreferrer">USDA NASS - Farm Labor</a></p>
-  </section>
-
-  <section>
-    <h2>Coverage by Workstream</h2>
-    <div id="bars"></div>
-  </section>
-
-  <section>
-    <h2>Staffing Plan Detail</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Period</th><th>County / area</th><th>Workstream</th><th>Planned</th><th>Confirmed</th><th>Gap</th><th>Coverage</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
+    <h3>Schneider - Pet Food Manufacturer</h3>
+    <p>Schneider's case study describes an intermodal onboarding process focused on optimizing freight capacity, providing context for delivery planning.</p>
+    <p>The case study is an external reference and does not substantiate the MPFN metric values shown on this page.</p>
+    <p><strong>Source:</strong> <a href="https://schneider.com/resources/case-study/intermodal-onboarding-process-optimzed-freight-capacity" target="_blank" rel="noopener noreferrer">Schneider - Intermodal Onboarding Process</a></p>
   </section>
 
   <section>
     <h2>The New Constraint</h2>
-    <p>Labor coverage is a planning signal, not proof that a delivery will arrive on time. A supervisor must validate qualifications, shift timing, absences, safety requirements, task capacity, and delivery commitments before acting on the dashboard.</p>
+    <p>The on-time delivery rate summarizes past performance; it does not guarantee future delivery times. Review individual exceptions and confirm delivery commitments with the responsible carrier.</p>
   </section>
 
   <section>
     <h2>Buyer Assurance</h2>
-    <p>The 80% labor-coverage target is a planning threshold, not a guarantee that every delivery will remain on time. Operations retains responsibility for validating worker availability and changing the delivery plan when coverage is insufficient.</p>
-    <p>Delivery commitments would not rely only on the dashboard when qualifications, shift timing, or safety requirements remain unresolved.</p>
+    <p>The 98% target is a performance objective, not a guarantee of on-time arrival. Operations should communicate delays and update delivery plans when exceptions arise.</p>
   </section>
 
   <section>
     <h2>Your Signal</h2>
-    <p>Review the largest staffing gaps with the responsible supervisor, arrange qualified coverage, and update the plan when confirmations change.</p>
-    <p><a class="button" href="labor-plan.csv">Open the Labor Plan Data</a></p>
-    <p class="note">Data source: labor-plan.csv for the local staffing plan and the USDA NASS Farm Labor publication for external labor-market context.</p>
+    <p>Review late-delivery exceptions with the responsible team, identify capacity or scheduling constraints, and track progress toward the 98% target.</p>
+    <p class="note">Metric values: incumbent 92%, MPFN current 96%, target 98%. External context: Schneider's intermodal onboarding case study, linked above.</p>
   </section>
 
   <p><a class="button" href="../../index.html">Return to MPFN Homepage</a></p>
@@ -134,10 +117,6 @@
   <p>Digital Supply Chain | DELIVER Capability</p>
 </footer>
 
-<script>
-function parseCSV(text){const lines=text.trim().split(/\r?\n/),headers=lines.shift().split(',');return lines.filter(Boolean).map(line=>{const cells=line.split(',');return Object.fromEntries(headers.map((h,i)=>[h,cells[i]]))}).map(r=>({period:r.period,county:r.county,workstream:r.workstream,planned:Number(r.planned_workers),confirmed:Number(r.confirmed_workers)})).filter(r=>r.period&&r.workstream&&Number.isFinite(r.planned)&&Number.isFinite(r.confirmed)&&r.planned>=0&&r.confirmed>=0)}
-async function start(){try{const response=await fetch('labor-plan.csv');if(!response.ok)throw Error('Could not load labor-plan.csv.');const data=parseCSV(await response.text());if(!data.length)throw Error('No valid staffing rows found.');const planned=data.reduce((s,r)=>s+r.planned,0),confirmed=data.reduce((s,r)=>s+r.confirmed,0);document.getElementById('coverage').textContent=planned?`${(100*confirmed/planned).toFixed(1)}%`:'N/A';document.getElementById('status').textContent=`Loaded ${data.length} staffing rows from labor-plan.csv.`;document.getElementById('rows').innerHTML=data.map(r=>{const g=Math.max(0,r.planned-r.confirmed),c=r.planned?100*r.confirmed/r.planned:0;return `<tr><td>${r.period}</td><td>${r.county}</td><td>${r.workstream}</td><td class="num">${r.planned}</td><td class="num">${r.confirmed}</td><td class="num">${g}</td><td class="num">${r.planned?c.toFixed(1)+'%':'N/A'}</td></tr>`}).join('');const groups=data.reduce((a,r)=>((a[r.workstream]??=[]).push(r),a),{});document.getElementById('bars').innerHTML=Object.entries(groups).map(([name,rs])=>{const p=rs.reduce((s,r)=>s+r.planned,0),c=rs.reduce((s,r)=>s+r.confirmed,0),pct=p?Math.min(100,100*c/p):0;return `<div class="barrow"><span>${name}</span><div class="track"><div class="bar ${pct<100?'low':''}" style="width:${pct}%"></div></div><strong>${p?`${(100*c/p).toFixed(0)}%`:'N/A'}</strong></div>`}).join('')}catch(e){document.getElementById('status').textContent=e.message}}
-start();
-</script>
+
 </body>
 </html>
