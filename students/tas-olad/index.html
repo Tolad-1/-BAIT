@@ -56,25 +56,20 @@
   <section>
     <h2>The Proof</h2>
     <div class="metrics" aria-live="polite">
-      <div class="metric-card target">
+      <div class="metric-card">
+        <div class="metric-value">80%</div>
+        <strong>Planning Benchmark</strong>
+        <p class="note">Reference minimum</p>
+      </div>
+      <div class="metric-card">
         <div class="metric-value" id="coverage">--</div>
-        <strong>Overall Labor Coverage</strong>
+        <strong>MPFN Current</strong>
         <p class="note">Confirmed / planned workers</p>
       </div>
-      <div class="metric-card">
-        <div class="metric-value" id="planned">--</div>
-        <strong>Planned Workers</strong>
-        <p class="note">Across listed workstreams</p>
-      </div>
-      <div class="metric-card">
-        <div class="metric-value" id="confirmed">--</div>
-        <strong>Confirmed Workers</strong>
-        <p class="note">Across listed workstreams</p>
-      </div>
-      <div class="metric-card">
-        <div class="metric-value" id="gap">--</div>
-        <strong>Crew Gap</strong>
-        <p class="note">Planned minus confirmed</p>
+      <div class="metric-card target">
+        <div class="metric-value">80%</div>
+        <strong>MPFN Target</strong>
+        <p class="note">Proposed performance objective</p>
       </div>
     </div>
     <p id="status" role="status">Loading labor plan...</p>
@@ -89,6 +84,14 @@
       <li>Operations assigns qualified coverage or communicates a revised delivery plan.</li>
     </ol>
     <p class="note">Labor coverage (%) = confirmed workers / planned workers x 100. This ratio does not account for hours, qualifications, absences, productivity, or weather.</p>
+  </section>
+
+  <section>
+    <h2>Real-World Source</h2>
+    <h3>USDA National Agricultural Statistics Service</h3>
+    <p>The USDA NASS Farm Labor publication provides public farm-employment and wage context for agricultural labor planning.</p>
+    <p>USDA labor-market information supports broader operating context; the local staffing plan supplies the worker counts used for delivery-readiness decisions.</p>
+    <p><strong>Source:</strong> <a href="https://esmis.nal.usda.gov/publication/farm-labor" target="_blank" rel="noopener noreferrer">USDA NASS - Farm Labor</a></p>
   </section>
 
   <section>
@@ -107,14 +110,14 @@
   </section>
 
   <section>
-    <h2>Real-World Source</h2>
-    <p>The USDA National Agricultural Statistics Service Farm Labor publication provides the public labor-market source for this page. Its employment and wage data support broader farm-labor planning context.</p>
-    <p><strong>Source:</strong> <a href="https://esmis.nal.usda.gov/publication/farm-labor" target="_blank" rel="noopener noreferrer">USDA NASS - Farm Labor</a></p>
+    <h2>The New Constraint</h2>
+    <p>Labor coverage is a planning signal, not proof that a delivery will arrive on time. A supervisor must validate qualifications, shift timing, absences, safety requirements, task capacity, and delivery commitments before acting on the dashboard.</p>
   </section>
 
   <section>
-    <h2>The New Constraint</h2>
-    <p>Labor coverage is a planning signal, not proof that a delivery will arrive on time. A supervisor must validate qualifications, shift timing, absences, safety requirements, task capacity, and delivery commitments before acting on the dashboard.</p>
+    <h2>Buyer Assurance</h2>
+    <p>The 80% labor-coverage target is a planning threshold, not a guarantee that every delivery will remain on time. Operations retains responsibility for validating worker availability and changing the delivery plan when coverage is insufficient.</p>
+    <p>Delivery commitments would not rely only on the dashboard when qualifications, shift timing, or safety requirements remain unresolved.</p>
   </section>
 
   <section>
@@ -133,7 +136,7 @@
 
 <script>
 function parseCSV(text){const lines=text.trim().split(/\r?\n/),headers=lines.shift().split(',');return lines.filter(Boolean).map(line=>{const cells=line.split(',');return Object.fromEntries(headers.map((h,i)=>[h,cells[i]]))}).map(r=>({period:r.period,county:r.county,workstream:r.workstream,planned:Number(r.planned_workers),confirmed:Number(r.confirmed_workers)})).filter(r=>r.period&&r.workstream&&Number.isFinite(r.planned)&&Number.isFinite(r.confirmed)&&r.planned>=0&&r.confirmed>=0)}
-async function start(){try{const response=await fetch('labor-plan.csv');if(!response.ok)throw Error('Could not load labor-plan.csv.');const data=parseCSV(await response.text());if(!data.length)throw Error('No valid staffing rows found.');const planned=data.reduce((s,r)=>s+r.planned,0),confirmed=data.reduce((s,r)=>s+r.confirmed,0),gap=Math.max(0,planned-confirmed);document.getElementById('planned').textContent=planned;document.getElementById('confirmed').textContent=confirmed;document.getElementById('gap').textContent=gap;document.getElementById('coverage').textContent=planned?`${(100*confirmed/planned).toFixed(1)}%`:'N/A';document.getElementById('status').textContent=`Loaded ${data.length} staffing rows from labor-plan.csv.`;document.getElementById('rows').innerHTML=data.map(r=>{const g=Math.max(0,r.planned-r.confirmed),c=r.planned?100*r.confirmed/r.planned:0;return `<tr><td>${r.period}</td><td>${r.county}</td><td>${r.workstream}</td><td class="num">${r.planned}</td><td class="num">${r.confirmed}</td><td class="num">${g}</td><td class="num">${r.planned?c.toFixed(1)+'%':'N/A'}</td></tr>`}).join('');const groups=data.reduce((a,r)=>((a[r.workstream]??=[]).push(r),a),{});document.getElementById('bars').innerHTML=Object.entries(groups).map(([name,rs])=>{const p=rs.reduce((s,r)=>s+r.planned,0),c=rs.reduce((s,r)=>s+r.confirmed,0),pct=p?Math.min(100,100*c/p):0;return `<div class="barrow"><span>${name}</span><div class="track"><div class="bar ${pct<100?'low':''}" style="width:${pct}%"></div></div><strong>${p?`${(100*c/p).toFixed(0)}%`:'N/A'}</strong></div>`}).join('')}catch(e){document.getElementById('status').textContent=e.message}}
+async function start(){try{const response=await fetch('labor-plan.csv');if(!response.ok)throw Error('Could not load labor-plan.csv.');const data=parseCSV(await response.text());if(!data.length)throw Error('No valid staffing rows found.');const planned=data.reduce((s,r)=>s+r.planned,0),confirmed=data.reduce((s,r)=>s+r.confirmed,0);document.getElementById('coverage').textContent=planned?`${(100*confirmed/planned).toFixed(1)}%`:'N/A';document.getElementById('status').textContent=`Loaded ${data.length} staffing rows from labor-plan.csv.`;document.getElementById('rows').innerHTML=data.map(r=>{const g=Math.max(0,r.planned-r.confirmed),c=r.planned?100*r.confirmed/r.planned:0;return `<tr><td>${r.period}</td><td>${r.county}</td><td>${r.workstream}</td><td class="num">${r.planned}</td><td class="num">${r.confirmed}</td><td class="num">${g}</td><td class="num">${r.planned?c.toFixed(1)+'%':'N/A'}</td></tr>`}).join('');const groups=data.reduce((a,r)=>((a[r.workstream]??=[]).push(r),a),{});document.getElementById('bars').innerHTML=Object.entries(groups).map(([name,rs])=>{const p=rs.reduce((s,r)=>s+r.planned,0),c=rs.reduce((s,r)=>s+r.confirmed,0),pct=p?Math.min(100,100*c/p):0;return `<div class="barrow"><span>${name}</span><div class="track"><div class="bar ${pct<100?'low':''}" style="width:${pct}%"></div></div><strong>${p?`${(100*c/p).toFixed(0)}%`:'N/A'}</strong></div>`}).join('')}catch(e){document.getElementById('status').textContent=e.message}}
 start();
 </script>
 </body>

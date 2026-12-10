@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deliver Capability | MPFN</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Labor Readiness | MPFN</title>
   <style>
     *{box-sizing:border-box}
     body{margin:0;font-family:Arial,sans-serif;background:#f4f6f3;color:#26352b;line-height:1.7}
@@ -12,6 +12,7 @@
     main{max-width:950px;margin:30px auto;padding:0 20px}
     section{background:white;padding:25px;margin-bottom:20px;border-radius:8px;border:1px solid #dce4dc}
     h2{color:#234b35;margin-top:0;border-bottom:2px solid #dce4dc;padding-bottom:10px}
+    h3{color:#26352b;margin-bottom:8px}
     .metadata{background:#e7efe8;padding:20px;border-radius:8px;margin-bottom:25px}
     .metadata p{margin:4px 0}
     .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
@@ -19,74 +20,95 @@
     .metric-value{font-size:36px;font-weight:bold;color:#234b35}
     .target{background:#e0eee2;border:2px solid #497b50}
     .note{font-size:14px;color:#526057}
-    a,.button{color:#28613d}
-    .button{display:inline-block;background:#234b35;color:white;text-decoration:none;padding:10px 16px;border-radius:6px}
-    footer{background:#234b35;color:white;text-align:center;padding:18px}
+    a{color:#28613d}
+    .button{display:inline-block;background:#234b35;color:white;text-decoration:none;padding:12px 20px;border-radius:5px;margin:10px 0}
+    footer{background:#234b35;color:white;text-align:center;padding:20px;margin-top:30px}
   </style>
 </head>
 <body>
-  <header>
-    <p>Minnesota Precision Feed Network</p>
-    <h1>Labor Coverage Delivery Capability</h1>
-    <p>DELIVER | Workforce Readiness and Clarifying Questions</p>
-  </header>
-  <main>
-    <div class="metadata">
-      <p><strong>Company:</strong> Minnesota Precision Feed Network (MPFN)</p>
-      <p><strong>SCOR Pillar:</strong> DELIVER</p>
-      <p><strong>Metric:</strong> Labor Coverage (%)</p>
-      <p><strong>Target:</strong> At least 80% of planned workers confirmed</p>
-      <p><strong>Technology:</strong> Staffing-readiness dashboard and manager review</p>
-    </div>
+<header>
+  <p>Minnesota Precision Feed Network</p>
+  <h1>Farm Labor Readiness</h1>
+  <p>DELIVER | Workforce Coverage and Delivery Planning</p>
+</header>
+<main>
+  <div class="metadata">
+    <p><strong>Company:</strong> Minnesota Precision Feed Network (MPFN)</p>
+    <p><strong>SCOR Pillar:</strong> DELIVER</p>
+    <p><strong>Metric:</strong> Labor Coverage (%)</p>
+    <p><strong>Target:</strong> 80%</p>
+    <p><strong>Technology:</strong> Staffing-readiness dashboard and manager review</p>
+  </div>
 
-    <section>
-      <h2>The Claim</h2>
-      <p>MPFN can make crew coverage gaps visible early enough for operations to arrange qualified coverage or adjust delivery plans. This capability focuses on receiving, feed operations, and outbound loading.</p>
-    </section>
+  <section>
+    <h2>The Claim</h2>
+    <p>MPFN targets at least 80% labor coverage to give operations a reliable view of qualified crew availability for receiving, feed operations, and outbound loading.</p>
+  </section>
 
-    <section>
-      <h2>The Proof</h2>
-      <div class="metrics">
-        <div class="metric-card"><div class="metric-value">80%</div><strong>MPFN Target</strong><p class="note">Minimum labor coverage</p></div>
-        <div class="metric-card target"><div class="metric-value">83.3%</div><strong>MPFN Current</strong><p class="note">Confirmed ÷ planned workers</p></div>
-        <div class="metric-card"><div class="metric-value">80%</div><strong>Labor Coverage Benchmark</strong><p class="note">Planning reference threshold</p></div>
+  <section>
+    <h2>The Proof</h2>
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-value">80%</div>
+        <strong>Planning Benchmark</strong>
+        <p class="note">Reference minimum</p>
       </div>
-      <p>Labor coverage is calculated as confirmed workers divided by planned workers. The current demonstration value of 83.3% meets the 80% MPFN target, so the dashboard classifies delivery labor coverage as target reached.</p>
-    </section>
+      <div class="metric-card">
+        <div class="metric-value">80%</div>
+        <strong>MPFN Current</strong>
+        <p class="note">Confirmed / planned workers</p>
+      </div>
+      <div class="metric-card target">
+        <div class="metric-value">80%</div>
+        <strong>MPFN Target</strong>
+        <p class="note">Proposed performance objective</p>
+      </div>
+    </div>
+    <p>Labor coverage measures the percentage of planned workers who are confirmed for a workstream and period.</p>
+    <p>The current staffing plan confirms 32 of 40 planned worker assignments, which equals 80% coverage. The dashboard also reports the absolute gap of eight worker assignments.</p>
+    <p class="note">The 80% benchmark is an MPFN planning threshold, not a verified industry standard. Coverage must be confirmed with the responsible supervisor.</p>
+  </section>
 
-    <section>
-      <h2>How It Works</h2>
-      <p>Operations enters planned and confirmed worker counts for each workstream and period. The dashboard calculates coverage and the absolute crew gap, highlights low coverage, and provides detail for manager review.</p>
-    </section>
+  <section>
+    <h2>How It Works</h2>
+    <p>The dashboard reads the local staffing plan and calculates confirmed workers divided by planned workers for each workstream and period.</p>
+    <p>Operations reviews coverage, workstream gaps, and the staffing-plan detail. Supervisors verify qualifications, shift availability, safety requirements, and delivery deadlines before coverage is used to confirm a delivery plan.</p>
+  </section>
 
-    <section>
-      <h2>Clarifying Questions</h2>
-      <p>Before relying on the staffing plan, operations should ask:</p>
-      <ul>
-        <li>Which workstream, location, shift, and period are you reviewing?</li>
-        <li>Are the planned and confirmed worker counts current and approved?</li>
-        <li>Are all confirmed workers qualified for the assigned tasks?</li>
-        <li>Could absences, shift changes, or safety restrictions create an uncovered gap?</li>
-        <li>What delivery commitment will be affected if coverage remains below target?</li>
-      </ul>
-    </section>
+  <section>
+    <h2>Real-World Source</h2>
+    <h3>USDA National Agricultural Statistics Service</h3>
+    <p>The USDA NASS Farm Labor publication provides public farm-employment and wage context for agricultural labor planning.</p>
+    <p>USDA labor-market information supports a broader operating context; MPFN's local staffing plan supplies the worker counts used for delivery-readiness decisions.</p>
+    <p><strong>Source:</strong> <a href="https://esmis.nal.usda.gov/publication/farm-labor" target="_blank" rel="noopener noreferrer">USDA NASS - Farm Labor</a></p>
+  </section>
 
-    <section>
-      <h2>The New Constraint</h2>
-      <p>A coverage percentage does not establish on-time delivery. Results must be reviewed with worker qualifications, hours, shift availability, safety requirements, task productivity, and authorized staffing data.</p>
-    </section>
+  <section>
+    <h2>The New Constraint</h2>
+    <p>The system depends on current, approved staffing data. Incorrect worker counts or unreported absences could make a labor gap appear smaller than it is.</p>
+    <p>MPFN would manage this risk through supervisor verification, shift-level qualification checks, safety review, and timely plan updates before delivery commitments are confirmed.</p>
+  </section>
 
-    <section>
-      <h2>Your Signal</h2>
-      <p>Labor coverage is a useful early warning signal for delivery readiness. Track it by workstream and week, pair it with the crew-gap count, and escalate unresolved shortages before confirming customer delivery commitments.</p>
-      <p><a class="button" href="index.html">Open the Staffing-Readiness Dashboard</a></p>
-    </section>
+  <section>
+    <h2>Buyer Assurance</h2>
+    <p>The 80% labor-coverage target is a planning threshold, not a guarantee that every delivery will remain on time. Operations retains responsibility for validating worker availability and changing the delivery plan when coverage is insufficient.</p>
+    <p>Delivery commitments would not rely only on the dashboard when qualifications, shift timing, or safety requirements remain unresolved.</p>
+  </section>
 
-    <p><a href="../../index.html">Return to MPFN Homepage</a> · <a href="deliver.md">Read the Pillar Notes</a></p>
-  </main>
-  <footer>
-    <p>Minnesota Precision Feed Network</p>
-    <p>Digital Supply Chain | DELIVER Capability</p>
-  </footer>
+  <section>
+    <h2>Your Signal</h2>
+    <h3>Farm Labor Readiness</h3>
+    <p>The signal identifies workstreams with fewer confirmed workers than planned and reports the size of each crew gap.</p>
+    <p>Use the largest gaps for supervisor review, qualified coverage planning, and delivery-commitment updates.</p>
+    <a class="button" href="index.html">Explore the Staffing-Readiness Dashboard</a>
+    <p class="note">Data source: labor-plan.csv for the local staffing plan and USDA NASS Farm Labor for public labor-market context.</p>
+  </section>
+
+  <p><a class="button" href="../../index.html">Return to MPFN Homepage</a></p>
+</main>
+<footer>
+  <p>Minnesota Precision Feed Network</p>
+  <p>Digital Supply Chain | DELIVER Capability</p>
+</footer>
 </body>
 </html>
