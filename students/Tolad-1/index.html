@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MPFN's DELIVER capability proposal: using shipment visibility and exception management to support dependable on-time delivery.">
+  <title>DELIVER | Minnesota Precision Feed Network</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #173e30;
+      --green-2: #245b45;
+      --pale: #edf4ef;
+      --gold: #d4a64a;
+      --ink: #17231f;
+      --muted: #63716b;
+      --line: #dce5df;
+      --surface: #fff;
+      --background: #f6f8f6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { background: var(--green); color: white; padding: 22px; }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    .back { color: #e3eee7; text-decoration: none; }
+    .eyebrow { margin: 22px 0 6px; color: #c7dfcf; font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+    header .lede { max-width: 760px; margin: 14px 0 0; color: #e3eee7; font-size: 1.08rem; }
+    main { padding: 28px 18px 44px; }
+    .hero-metric { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: -2px 0 22px; }
+    .metric, section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+    .metric { padding: 17px; }
+    .metric .label { display: block; color: var(--muted); font-size: .84rem; }
+    .metric strong { display: block; margin: 2px 0; color: var(--green); font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+    .metric small { color: var(--muted); }
+    section { margin: 16px 0; padding: 20px 22px; }
+    section h2 { margin: 0 0 10px; color: var(--green-2); font-size: 1.16rem; }
+    section h3 { margin: 18px 0 5px; font-size: 1rem; }
+    section p { margin: 8px 0; }
+    .callout { border-left: 5px solid var(--gold); }
+    .note { color: var(--muted); font-size: .9rem; }
+    .pill { display: inline-block; border-radius: 999px; background: var(--pale); color: var(--green); padding: 3px 10px; font-size: .8rem; font-weight: 700; }
+    .comparison { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .comparison th, .comparison td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    .comparison th { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+    .comparison td:not(:first-child) { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .steps { padding-left: 1.3rem; }
+    .steps li { margin: 7px 0; }
+    a { color: var(--green-2); }
+    .button { display: inline-block; margin: 4px 8px 0 0; border-radius: 8px; background: var(--green); color: white; padding: 9px 14px; text-decoration: none; }
+    .button:hover { background: var(--green-2); }
+    footer { padding: 8px 18px 28px; color: var(--muted); font-size: .84rem; }
+    @media (max-width: 600px) { section { padding: 17px; } .comparison { font-size: .9rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="back" href="../../index.html">&larr; Back to MPFN Storefront</a>
+      <p class="eyebrow">Minnesota Precision Feed Network · Supply Chain Capability</p>
+      <h1>DELIVER with confidence</h1>
+      <p class="lede">A buyer-facing proposal for improving delivery reliability through shared shipment visibility, proactive exception alerts, and accountable human follow-up.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-metric" aria-label="On-time delivery performance summary">
+      <div class="metric"><span class="label">Dashboard incumbent · DHL Supply Chain</span><strong>92.5%</strong><small>On-Time Delivery Rate</small></div>
+      <div class="metric"><span class="label">Dashboard current</span><strong>99.4%</strong><small>7.0 percentage points above incumbent</small></div>
+      <div class="metric"><span class="label">MPFN target</span><strong>95%</strong><small>Target exceeded by 4.4 percentage points</small></div>
+    </div>
+
+    <section class="callout" id="claim">
+      <h2>1. The Claim</h2>
+      <p>MPFN's DELIVER capability is designed to help buyers receive animal-feed orders when expected by making shipment status visible early enough to act on exceptions. We propose a lightweight digital control-tower workflow: one shared view of order milestones, clear exception ownership, and prompt escalation when a delivery is at risk.</p>
+      <p class="note">This is a capability proposal—not a guarantee that every order will arrive on time. Delivery performance also depends on production readiness, carrier capacity, weather, receiving availability, and accurate order data.</p>
+    </section>
+
+    <section id="proof">
+      <h2>2. The Proof</h2>
+      <p>The team dashboard lists On-Time Delivery Rate with an incumbent benchmark of 92.5%, a current value of 99.4%, and a target of 95%. On the supplied figures, the current value is 6.9 percentage points above the incumbent and 4.4 points above target.</p>
+      <div class="table-wrap">
+        <table class="comparison">
+          <thead><tr><th>Measure</th><th>Rate</th><th>Difference from target</th></tr></thead>
+          <tbody>
+            <tr><td>Incumbent (DHL Supply Chain)</td><td>92.5%</td><td>−2.5 pp</td></tr>
+            <tr><td>Current (team dashboard)</td><td>99.4%</td><td>+4.4 pp</td></tr>
+            <tr><td>MPFN target</td><td>95%</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Measurement caveat:</strong> “Current” and “target” are the values provided in the team dashboard for this assignment. They are not represented here as an independently audited MPFN operating result. The public DHL figure below is a separate reported result, with its own scope and time period.</p>
+      <h3>Real-world example</h3>
+      <p>Revista TyT reported on April 11, 2025 that DHL Supply Chain Mexico's Connected Control Tower had reached 99.4% on-time delivery at the close of the prior year (year-end 2024). The article attributes the result to the initiative and quotes DHL Supply Chain Mexico's transport leader. This is a company- and program-specific example, not a universal industry benchmark or a promise of MPFN results.</p>
+      <p><a href="https://www.tyt.com.mx/nota/connected-control-tower-lleva-a-mas-del-99-las-entregas-a-tiempo-de-dhl-supply-chain" target="_blank" rel="noopener noreferrer">Read the Revista TyT report on DHL's Connected Control Tower and 99.4% result</a>.</p>
+    </section>
+
+    <section id="how-it-works">
+      <h2>3. How It Works</h2>
+      <p>The proposed workflow connects the order's requested delivery date to shipment milestones and an exception queue buyers and MPFN's operations team can both understand:</p>
+      <ol class="steps">
+        <li><strong>Confirm the promise:</strong> capture the order, delivery location, requested date, and an explicitly confirmed delivery commitment.</li>
+        <li><strong>Track progress:</strong> record dispatch, carrier pickup, in-transit updates, and proof of delivery against that commitment.</li>
+        <li><strong>Flag exceptions early:</strong> identify missing scans, milestone slippage, or a changing estimated arrival; assign an owner and next action.</li>
+        <li><strong>Coordinate recovery:</strong> contact the buyer and carrier, agree on a revised plan, and document the resolution rather than silently changing the promised date.</li>
+        <li><strong>Learn from outcomes:</strong> calculate on-time performance consistently from completed orders and use recurring causes to improve planning.</li>
+      </ol>
+      <p>Automation can sort events and surface likely exceptions; people remain responsible for validating uncertain information, communicating changes, and deciding recovery actions.</p>
+    </section>
+
+    <section id="constraint">
+      <h2>4. The New Constraint</h2>
+      <p>Greater visibility creates dependence on timely, accurate order and carrier data. A stale scan, incorrect delivery window, or ambiguous message could make an at-risk shipment appear safe—or trigger an unnecessary escalation. The dashboard can also give a false sense of precision if “on time” is defined differently across orders or if cancelled and rescheduled shipments are handled inconsistently.</p>
+      <p>To control this risk, MPFN should preserve the original requested date and every approved change, identify the timestamp and source for each milestone, label estimates separately from confirmations, and provide a human review path for missing or conflicting events. Access should be limited to people who need the shipment information.</p>
+    </section>
+
+    <section id="assurance">
+      <h2>5. Buyer Assurance</h2>
+      <p>Buyers should be able to see the agreed delivery date, the latest confirmed milestone, and who will respond if a shipment is at risk. MPFN's proposed service commitment is straightforward: notify the buyer when a material exception is identified, explain what is known and what is still uncertain, and agree on a next update or recovery step.</p>
+      <ul class="steps">
+        <li>Keep the order promise and changes transparent; do not describe an estimate as a confirmed arrival.</li>
+        <li>Escalate exceptions to a named operations contact for a human decision.</li>
+        <li>Review on-time rate with a documented definition and disclose the measurement period and exclusions.</li>
+        <li>Use performance targets as goals, not as evidence of guaranteed future outcomes.</li>
+      </ul>
+      <p>This gives buyers a useful signal and a clear contact path without overstating what tracking technology can control.</p>
+    </section>
+
+    <section id="signal">
+      <h2>6. Your Signal</h2>
+      <p>For buyers evaluating MPFN, the useful signal is not a single headline percentage: it is whether MPFN can show a confirmed delivery commitment, communicate exceptions before they become surprises, and explain the basis of its on-time calculation. The team dashboard's 99.4% current value is above the stated 95% target, while the independent DHL example demonstrates that a connected control-tower approach has been associated with a strong reported result in a specific operation.</p>
+      <p>Ask MPFN for the measurement window, order count, on-time definition, and treatment of reschedules before comparing results. We will use the target to guide service improvement and report performance with context.</p>
+      <p>
+        <a class="button" href="../../student/dashboard/index.html">View the MPFN performance dashboard</a>
+        <a href="https://www.tyt.com.mx/nota/connected-control-tower-lleva-a-mas-del-99-las-entregas-a-tiempo-de-dhl-supply-chain" target="_blank" rel="noopener noreferrer">Source: Revista TyT (April 11, 2025)</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap">Minnesota Precision Feed Network · OPMT 375 Supply Lab · DELIVER capability proposal · <a href="../../index.html">MPFN home</a></footer>
+</body>
+</html>
