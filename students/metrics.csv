@@ -2,4 +2,4 @@ pillar,owner,metric,unit,incumbent_value,our_value,target,real_company,source_ur
 Source,Blake Osbahr,Source Cycle Time,days,60,9,12,Emirates Flight Catering,https://procurementmag.com/news/how-fairmarkit-is-powering-total-agentic-sourcing,2026-06-11
 Make,Izzy,Yield,%,98,96,99,Poultry Feed Industry Benchmark,https://www.poultry.care/blog/understanding-feed-mill-yield-percentage-and-how-to-match-industry-standards/,2025-04-24
 Return,Abby,Return Cycle Time,days,7.56,5.23,7,Fellows Coffee,https://www.aftership.com/customers/fellow?utm_source=chatgpt.com,2026-12-01
-Deliver,Tasneem Olad,Delivery Cycle Time,hours,48,36,30,Minnesota Precision Feed Network,,2026-12-10
+Deliver,Tasneem Olad,On-Time Delivery Rate,%,92,96,98,Schneider - Pet Food Manufacturer,https://schneider.com/resources/case-study/intermodal-onboarding-process-optimzed-freight-capacity,2026-12-10
