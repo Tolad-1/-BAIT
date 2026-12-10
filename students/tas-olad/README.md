@@ -1,21 +1,26 @@
-# Minnesota Corn Sourcing Signal
+# Minnesota Farm Labor Delivery Readiness
 
-**Decision question:** Should BAIT flag potential corn-sourcing pressure for its next planning cycle based on Minnesota's latest reported corn-for-grain production compared with the previous ten-year average?
+**BAIT pillar:** Deliver  
+**Owner:** Tas Olad, Operations Lead
 
-**Data source:** USDA National Agricultural Statistics Service (NASS), Quick Stats.  
-**USDA query:** https://quickstats.nass.usda.gov/results/EE31286B-22C5-3414-AE4C-E855D535F1F1  
-**Fields:** Year, Data Item, Value (normalized as `production_bu`), Geography.  
-**Coverage:** Minnesota state-level corn-for-grain production, 2015–2025.  
-**Local data copy:** `corn-production.csv`. Downloaded from the team's shared CSV on November 19, 2026. The shared CSV was committed November 17, 2026; its original USDA extraction date was not documented.
+## Decision question
+For each upcoming operating week, are enough workers confirmed for the planned farm, receiving, batching, and outbound delivery tasks—and where is the crew shortfall that could put a delivery at risk?
 
-## How to run
-Keep `index.html` and `corn-production.csv` in the same folder. Because browsers commonly block `fetch()` from a `file://` address, run a local server from this folder:
+## Why this is distinct
+This project focuses on workforce readiness and execution in Minnesota agriculture. It does not forecast corn supply, assess inventory, or make weather-based dispatch decisions. It helps operations identify labor gaps early so managers can arrange coverage and protect planned delivery commitments.
 
-```bash
-python -m http.server 8000
-```
+## Metric
+**Labor coverage (%) = confirmed workers ÷ planned workers × 100.** The dashboard also shows the absolute crew gap. Coverage below 100% indicates a staffing gap; it is a planning alert, not proof that a delivery will be late.
 
-Then open http://localhost:8000 in a browser. The page also works when the folder is hosted with GitHub Pages.
+## Data and limitations
+`labor-plan.csv` is a small **illustrative example**, not measured Minnesota workforce data. Replace its rows with the team's approved weekly staffing plan before using it for decisions. The project does not assume public data can reveal a specific farm's available workers. Confirm actual worker availability, skills, shifts, safety requirements, and delivery deadlines with the responsible manager.
 
-## Interpretation and limitations
-The dashboard compares each selected year with the 2015–2024 average. It is a historical statewide production signal only. It does not measure available inventory, local supplier capacity, prices, future production, or BAIT's actual demand. Use it to prompt supplier conversations alongside other information, not as a stand-alone purchasing instruction.
+## Files
+- `index.html` — interactive staffing-readiness dashboard (reads `labor-plan.csv`).
+- `labor-plan.csv` — clearly labeled sample inputs to replace with approved plans.
+- `capability.html` — description of the Deliver capability and operating workflow.
+- `deliver.md` — pillar definition, process, and guardrails.
+- `reflection-draft.md` — project reflection draft.
+
+## Run locally
+Keep `index.html` and `labor-plan.csv` together. From this folder, run `python -m http.server 8000`, then open `http://localhost:8000`. A local server is needed because browsers restrict CSV fetching from a `file://` URL.
