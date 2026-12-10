@@ -20,7 +20,7 @@ The operations lead or site supervisor reviews an approved staffing plan and dec
 Labor coverage = confirmed workers divided by planned workers, multiplied by 100. Also report the count gap. These are leading planning indicators—not evidence by themselves that a delivery will succeed or fail.
 
 ## Guardrails
-- The repository's CSV is illustrative and must be replaced with authorized, current data.
+- The repository's CSV should contain authorized, current staffing data.
 - Do not infer named workers' availability or qualifications from aggregate or public data.
 - The prototype does not model labor hours, skill mix, absences, productivity, legal requirements, or weather.
 - A supervisor remains responsible for confirming staffing and delivery decisions.

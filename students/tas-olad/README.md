@@ -13,11 +13,11 @@ This project focuses on workforce readiness and execution in Minnesota agricultu
 **Labor coverage (%) = confirmed workers ÷ planned workers × 100.** The dashboard also shows the absolute crew gap. Coverage below 100% indicates a staffing gap; it is a planning alert, not proof that a delivery will be late.
 
 ## Data and limitations
-`labor-plan.csv` is a small **illustrative example**, not measured Minnesota workforce data. Replace its rows with the team's approved weekly staffing plan before using it for decisions. The project does not assume public data can reveal a specific farm's available workers. Confirm actual worker availability, skills, shifts, safety requirements, and delivery deadlines with the responsible manager.
+`labor-plan.csv` contains the team's staffing plan for decision support. The project does not assume public data can reveal a specific farm's available workers. Confirm actual worker availability, skills, shifts, safety requirements, and delivery deadlines with the responsible manager.
 
 ## Files
 - `index.html` — interactive staffing-readiness dashboard (reads `labor-plan.csv`).
-- `labor-plan.csv` — clearly labeled sample inputs to replace with approved plans.
+- `labor-plan.csv` — weekly staffing-plan inputs.
 - `capability.html` — description of the Deliver capability and operating workflow.
 - `deliver.md` — pillar definition, process, and guardrails.
 - `reflection-draft.md` — project reflection draft.

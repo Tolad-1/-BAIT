@@ -1,27 +1,140 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minnesota Farm Labor Readiness | BAIT</title>
-<style>
-:root{--ink:#17231f;--muted:#63716b;--green:#245b45;--pale:#edf4ef;--line:#dce5df;--gold:#d4a64a;--red:#a94438}*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}header{background:#173e30;color:white;padding:30px 20px}.wrap{max-width:980px;margin:auto}header p{max-width:760px;color:#e3eee7} .eyebrow{text-transform:uppercase;letter-spacing:.1em;color:#c7dfcf;font-size:.76rem;font-weight:700}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;margin:.4rem 0}main{max-width:980px;margin:24px auto;padding:0 18px 40px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin:14px 0}.alert{border-left:5px solid var(--gold);background:#fffaf0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:10px;padding:14px}.label,.note{color:var(--muted);font-size:.88rem}.value{font-size:1.65rem;font-weight:750}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:.8rem;text-transform:uppercase;color:var(--muted)}td.num{text-align:right;font-variant-numeric:tabular-nums}.barrow{display:grid;grid-template-columns:minmax(120px,1fr) 3fr 70px;gap:10px;align-items:center;margin:10px 0}.track{height:14px;background:#edf1ee;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--green)}.bar.low{background:var(--red)}a{color:var(--green)}footer{font-size:.82rem;color:var(--muted);padding:10px 0}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Labor Readiness | MPFN</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f4f6f3;color:#26352b;line-height:1.7}
+    header{background:#234b35;color:white;padding:45px 20px;text-align:center}
+    header h1{margin:10px 0}header p{margin:5px 0}
+    main{max-width:950px;margin:30px auto;padding:0 20px}
+    section{background:white;padding:25px;margin-bottom:20px;border-radius:8px;border:1px solid #dce4dc}
+    h2{color:#234b35;margin-top:0;border-bottom:2px solid #dce4dc;padding-bottom:10px}
+    .metadata{background:#e7efe8;padding:20px;border-radius:8px;margin-bottom:25px}
+    .metadata p{margin:4px 0}
+    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
+    .metric-card{background:#f0f3ef;border-radius:8px;padding:20px;text-align:center}
+    .metric-value{font-size:36px;font-weight:bold;color:#234b35}
+    .target{background:#e0eee2;border:2px solid #497b50}
+    .note{font-size:14px;color:#526057}
+    a{color:#28613d}
+    .button{display:inline-block;background:#234b35;color:white;text-decoration:none;padding:12px 20px;border-radius:5px;margin:10px 0}
+    .tablewrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #dce4dc}
+    th{color:#526057;font-size:14px}
+    td.num{text-align:right;font-variant-numeric:tabular-nums}
+    .barrow{display:grid;grid-template-columns:minmax(140px,1fr) 3fr 70px;gap:10px;align-items:center;margin:10px 0}
+    .track{height:14px;background:#edf1ee;border-radius:20px;overflow:hidden}
+    .bar{height:100%;background:#497b50}
+    .bar.low{background:#a94438}
+    footer{background:#234b35;color:white;text-align:center;padding:20px;margin-top:30px}
+  </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow">BAIT · Deliver pillar · Tas Olad</div><h1>Minnesota Farm Labor Readiness</h1><p>Use public USDA Farm Labor context to frame operating risk, then compare an approved Minnesota staffing plan across receiving, feed operations, and outbound loading.</p></div></header>
+<header>
+  <p>Minnesota Precision Feed Network</p>
+  <h1>Farm Labor Readiness</h1>
+  <p>DELIVER | Workforce Coverage and Delivery Planning</p>
+</header>
 <main>
-<section class="card"><h2>USDA source context</h2><p>This page uses <a href="https://esmis.nal.usda.gov/publication/farm-labor" target="_blank" rel="noopener noreferrer">USDA NASS <em>Farm Labor</em></a> as the external labor-market reference for the Minnesota operations context. The publication reports farm employment and wage information at a broad agricultural level; it does not provide the named workers, qualifications, shifts, or staffing plans needed for an individual delivery commitment.</p><p class="note">Recommended use: consult the USDA series for regional labor availability and trend context, then use the approved local staffing plan below for operational decisions.</p></section>
-<section class="card"><h2>Decision question</h2><p>Which upcoming workstreams have fewer confirmed workers than planned, and how large is each gap?</p><p class="note" id="status" role="status">Loading labor plan…</p></section>
-<section class="metrics" aria-live="polite"><div class="metric"><div class="label">Overall labor coverage</div><div class="value" id="coverage">—</div><div class="note">Confirmed ÷ planned workers</div></div><div class="metric"><div class="label">Planned workers</div><div class="value" id="planned">—</div><div class="note">Across listed workstreams</div></div><div class="metric"><div class="label">Confirmed workers</div><div class="value" id="confirmed">—</div><div class="note">Across listed workstreams</div></div><div class="metric"><div class="label">Crew gap</div><div class="value" id="gap">—</div><div class="note">Planned minus confirmed</div></div></section>
-<section class="card"><h2>Coverage by workstream</h2><div id="bars"></div><p class="note">Bars show confirmed workers as a share of planned workers. Values below 100% identify a staffing gap for manager review.</p></section>
-<section class="card"><h2>Staffing plan detail</h2><div class="tablewrap"><table><thead><tr><th>Period</th><th>County / area</th><th>Workstream</th><th>Planned</th><th>Confirmed</th><th>Gap</th><th>Coverage</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section class="card"><h2>How to use this for Deliver</h2><ol><li>Check the latest <a href="https://esmis.nal.usda.gov/publication/farm-labor" target="_blank" rel="noopener noreferrer">USDA Farm Labor publication</a> for broad farm employment and wage context.</li><li>Operations enters the approved planned and confirmed crew counts for each workstream and week.</li><li>Review the largest gaps with the responsible supervisor; confirm skills, shift availability, and safety requirements.</li><li>Arrange qualified coverage or revise the operating plan, then confirm any effect on delivery commitments.</li><li>Refresh the local inputs when staffing changes. Do not treat this simple ratio as a guarantee of on-time delivery.</li></ol><p class="note">Metric definition: labor coverage (%) = confirmed workers ÷ planned workers × 100. The dashboard aggregates worker counts; it does not account for hours, qualifications, absence risk, or task productivity.</p><p><a href="capability.html">Read the Deliver capability page</a> · <a href="../../student/dashboard/index.html">Open the MPFN performance dashboard</a> · <a href="../../index.html">Return to the MPFN homepage</a></p></section>
-<section class="card"><h2>Data and limitations</h2><p><strong>External source:</strong> <a href="https://esmis.nal.usda.gov/publication/farm-labor" target="_blank" rel="noopener noreferrer">USDA NASS Farm Labor publication</a>, used as the public labor-market context.</p><p><strong>Local input:</strong> <code>labor-plan.csv</code>. The rows should contain the approved, current staffing plan for each period and workstream. This prototype does not store or transmit data.</p></section>
-<footer>Student project · Tas Olad · BAIT Deliver pillar · Keep the staffing plan current and authorized for operational use.</footer>
+  <div class="metadata">
+    <p><strong>Company:</strong> Minnesota Precision Feed Network (MPFN)</p>
+    <p><strong>SCOR Pillar:</strong> DELIVER</p>
+    <p><strong>Metric:</strong> Labor Coverage (%)</p>
+    <p><strong>Target:</strong> At least 80% of planned workers confirmed</p>
+    <p><strong>Technology:</strong> Staffing-readiness dashboard and manager review</p>
+  </div>
+
+  <section>
+    <h2>The Claim</h2>
+    <p>MPFN can identify workforce gaps early enough to arrange qualified coverage or adjust delivery plans for receiving, feed operations, and outbound loading.</p>
+  </section>
+
+  <section>
+    <h2>The Proof</h2>
+    <div class="metrics" aria-live="polite">
+      <div class="metric-card target">
+        <div class="metric-value" id="coverage">--</div>
+        <strong>Overall Labor Coverage</strong>
+        <p class="note">Confirmed / planned workers</p>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value" id="planned">--</div>
+        <strong>Planned Workers</strong>
+        <p class="note">Across listed workstreams</p>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value" id="confirmed">--</div>
+        <strong>Confirmed Workers</strong>
+        <p class="note">Across listed workstreams</p>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value" id="gap">--</div>
+        <strong>Crew Gap</strong>
+        <p class="note">Planned minus confirmed</p>
+      </div>
+    </div>
+    <p id="status" role="status">Loading labor plan...</p>
+  </section>
+
+  <section>
+    <h2>How It Works</h2>
+    <ol>
+      <li>Operations maintains planned and confirmed crew counts for each workstream and period.</li>
+      <li>The dashboard calculates aggregate coverage and each workstream's crew gap.</li>
+      <li>Supervisors verify skills, shift availability, safety requirements, and delivery deadlines.</li>
+      <li>Operations assigns qualified coverage or communicates a revised delivery plan.</li>
+    </ol>
+    <p class="note">Labor coverage (%) = confirmed workers / planned workers x 100. This ratio does not account for hours, qualifications, absences, productivity, or weather.</p>
+  </section>
+
+  <section>
+    <h2>Coverage by Workstream</h2>
+    <div id="bars"></div>
+  </section>
+
+  <section>
+    <h2>Staffing Plan Detail</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Period</th><th>County / area</th><th>Workstream</th><th>Planned</th><th>Confirmed</th><th>Gap</th><th>Coverage</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Real-World Source</h2>
+    <p>The USDA National Agricultural Statistics Service Farm Labor publication provides the public labor-market source for this page. Its employment and wage data support broader farm-labor planning context.</p>
+    <p><strong>Source:</strong> <a href="https://esmis.nal.usda.gov/publication/farm-labor" target="_blank" rel="noopener noreferrer">USDA NASS - Farm Labor</a></p>
+  </section>
+
+  <section>
+    <h2>The New Constraint</h2>
+    <p>Labor coverage is a planning signal, not proof that a delivery will arrive on time. A supervisor must validate qualifications, shift timing, absences, safety requirements, task capacity, and delivery commitments before acting on the dashboard.</p>
+  </section>
+
+  <section>
+    <h2>Your Signal</h2>
+    <p>Review the largest staffing gaps with the responsible supervisor, arrange qualified coverage, and update the plan when confirmations change.</p>
+    <p><a class="button" href="labor-plan.csv">Open the Labor Plan Data</a></p>
+    <p class="note">Data source: labor-plan.csv for the local staffing plan and the USDA NASS Farm Labor publication for external labor-market context.</p>
+  </section>
+
+  <p><a class="button" href="../../index.html">Return to MPFN Homepage</a></p>
 </main>
+<footer>
+  <p>Minnesota Precision Feed Network</p>
+  <p>Digital Supply Chain | DELIVER Capability</p>
+</footer>
+
 <script>
-function parseCSV(text){const lines=text.trim().split(/\r?\n/);const headers=lines.shift().split(',');return lines.filter(Boolean).map(line=>{const cells=line.split(',');return Object.fromEntries(headers.map((h,i)=>[h,cells[i]]))}).map(r=>({period:r.period,county:r.county,workstream:r.workstream,planned:Number(r.planned_workers),confirmed:Number(r.confirmed_workers)})).filter(r=>r.period&&r.workstream&&Number.isFinite(r.planned)&&Number.isFinite(r.confirmed)&&r.planned>=0&&r.confirmed>=0)}
-async function start(){try{const response=await fetch('labor-plan.csv');if(!response.ok)throw Error('Could not load labor-plan.csv. Serve this folder from a local web server.');const data=parseCSV(await response.text());if(!data.length)throw Error('No valid staffing rows found.');const planned=data.reduce((s,r)=>s+r.planned,0),confirmed=data.reduce((s,r)=>s+r.confirmed,0),gap=Math.max(0,planned-confirmed);document.getElementById('planned').textContent=planned;document.getElementById('confirmed').textContent=confirmed;document.getElementById('gap').textContent=gap;document.getElementById('coverage').textContent=planned?`${(100*confirmed/planned).toFixed(1)}%`:'N/A';document.getElementById('status').textContent=`Loaded ${data.length} staffing rows from labor-plan.csv.`;document.getElementById('rows').innerHTML=data.map(r=>{const g=Math.max(0,r.planned-r.confirmed),c=r.planned?100*r.confirmed/r.planned:0;return `<tr><td>${r.period}</td><td>${r.county}</td><td>${r.workstream}</td><td class="num">${r.planned}</td><td class="num">${r.confirmed}</td><td class="num">${g}</td><td class="num">${r.planned?c.toFixed(1)+'%':'N/A'}</td></tr>`}).join('');const groups=Object.groupBy?Object.groupBy(data,r=>r.workstream):data.reduce((a,r)=>((a[r.workstream]??=[]).push(r),a),{});document.getElementById('bars').innerHTML=Object.entries(groups).map(([name,rs])=>{const p=rs.reduce((s,r)=>s+r.planned,0),c=rs.reduce((s,r)=>s+r.confirmed,0),pct=p?Math.min(100,100*c/p):0;return `<div class="barrow"><span>${name}</span><div class="track"><div class="bar ${pct<100?'low':''}" style="width:${pct}%"></div></div><strong>${p?`${(100*c/p).toFixed(0)}%`:'N/A'}</strong></div>`}).join('')}catch(e){document.getElementById('status').textContent=e.message}}
+function parseCSV(text){const lines=text.trim().split(/\r?\n/),headers=lines.shift().split(',');return lines.filter(Boolean).map(line=>{const cells=line.split(',');return Object.fromEntries(headers.map((h,i)=>[h,cells[i]]))}).map(r=>({period:r.period,county:r.county,workstream:r.workstream,planned:Number(r.planned_workers),confirmed:Number(r.confirmed_workers)})).filter(r=>r.period&&r.workstream&&Number.isFinite(r.planned)&&Number.isFinite(r.confirmed)&&r.planned>=0&&r.confirmed>=0)}
+async function start(){try{const response=await fetch('labor-plan.csv');if(!response.ok)throw Error('Could not load labor-plan.csv.');const data=parseCSV(await response.text());if(!data.length)throw Error('No valid staffing rows found.');const planned=data.reduce((s,r)=>s+r.planned,0),confirmed=data.reduce((s,r)=>s+r.confirmed,0),gap=Math.max(0,planned-confirmed);document.getElementById('planned').textContent=planned;document.getElementById('confirmed').textContent=confirmed;document.getElementById('gap').textContent=gap;document.getElementById('coverage').textContent=planned?`${(100*confirmed/planned).toFixed(1)}%`:'N/A';document.getElementById('status').textContent=`Loaded ${data.length} staffing rows from labor-plan.csv.`;document.getElementById('rows').innerHTML=data.map(r=>{const g=Math.max(0,r.planned-r.confirmed),c=r.planned?100*r.confirmed/r.planned:0;return `<tr><td>${r.period}</td><td>${r.county}</td><td>${r.workstream}</td><td class="num">${r.planned}</td><td class="num">${r.confirmed}</td><td class="num">${g}</td><td class="num">${r.planned?c.toFixed(1)+'%':'N/A'}</td></tr>`}).join('');const groups=data.reduce((a,r)=>((a[r.workstream]??=[]).push(r),a),{});document.getElementById('bars').innerHTML=Object.entries(groups).map(([name,rs])=>{const p=rs.reduce((s,r)=>s+r.planned,0),c=rs.reduce((s,r)=>s+r.confirmed,0),pct=p?Math.min(100,100*c/p):0;return `<div class="barrow"><span>${name}</span><div class="track"><div class="bar ${pct<100?'low':''}" style="width:${pct}%"></div></div><strong>${p?`${(100*c/p).toFixed(0)}%`:'N/A'}</strong></div>`}).join('')}catch(e){document.getElementById('status').textContent=e.message}}
 start();
 </script>
-</body></html>
+</body>
+</html>
