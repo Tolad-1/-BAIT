@@ -1,11 +1,10 @@
+
 {
   "name": "Minnesota Precision Feed Network",
   "tagline": "Precision nutrition. Reliable supply. Stronger agriculture.",
   "link": "https://www.fao.org/animal-production/en/",
   "chain": "Minnesota Grain and Animal Feed Supply Chain",
-  
-"about": "Minnesota Precision Feed Network (MPFN) is a regional animal feed manufacturer serving Minnesota livestock producers. We source grain and other agricultural ingredients, formulate nutritionally compliant animal feed, and coordinate distribution to our customers. Our proposed digital supply chain connects ingredient sourcing, precision manufacturing, delivery planning, and customer service to identify operational risks earlier, minimize ingredient waste, and support dependable feed supply. We help livestock producers reduce supply uncertainty while maintaining consistent nutritional quality.",
-
+  "about": "Minnesota Precision Feed Network (MPFN) is a regional animal feed manufacturer serving Minnesota livestock producers. We source grain and other agricultural ingredients, formulate nutritionally compliant animal feed, and coordinate distribution to our customers. Our proposed digital supply chain connects ingredient sourcing, precision manufacturing, delivery planning, and customer service to identify operational risks earlier, minimize ingredient waste, and support dependable feed supply. We help livestock producers reduce supply uncertainty while maintaining consistent nutritional quality.",
   "members": [
     {
       "name": "Tasneem Olad",
