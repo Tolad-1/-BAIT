@@ -433,14 +433,16 @@ function targetResult(row) {
 
 // Create a comparison chart for each metric.
 function createChart(row) {
+  const modeledMake = isModeledMake(row);
+
   const data = [
     {
-      label: "Incumbent",
+      label: modeledMake ? "Reference" : "Incumbent",
       value: numeric(row.incumbent_value),
       color: "#94a3b8"
     },
     {
-      label: "MPFN",
+      label: modeledMake ? "Simulated" : "MPFN",
       value: numeric(row.our_value),
       color: "#278254"
     },
