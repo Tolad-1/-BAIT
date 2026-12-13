@@ -214,14 +214,19 @@
   </div>
 </header>
 
+
 <main class="wrap">
 
   <p>
-    This dashboard compares MPFN's supply chain performance
-    against real-company benchmarks and internal targets.
+    This dashboard compares supply chain performance
+    examples, reference benchmarks, and proposed MPFN
+    targets across the SCOR pillars. Modeled performance
+    and vendor-reported evidence are identified where
+    applicable.
   </p>
 
   <section class="summary">
+
 
     <div class="summary-card">
       <span class="label">SCOR Pillars Reported</span>
@@ -234,12 +239,16 @@
     </div>
 
     <div class="summary-card">
-      <span class="label">Targets Achieved</span>
+      <span class="label">Targets Met in Evaluable Rows</span>
       <span class="summary-number" id="target-count">--</span>
     </div>
 
   </section>
-
+<p class="label">
+    Modeled MAKE performance is excluded from target
+    achievement calculations. Reported results from other
+    rows do not establish verified MPFN operating performance.
+</p>
   <h2>Performance by SCOR Pillar</h2>
 
   <div id="dashboard">
@@ -403,8 +412,21 @@ function direction(metric) {
   return null;
 }
 
-// Compare MPFN performance against its target.
+// Identify Izzy's modeled MAKE performance.
+// This scenario is illustrative, not an achieved operating result.
+function isModeledMake(row) {
+  return row.pillar.trim().toLowerCase() === "make" &&
+         row.owner.trim().toLowerCase() === "izzy";
+}
+  // Compare MPFN performance against its target.
 function targetResult(row) {
+
+  // Simulated MAKE performance is not eligible
+  // for actual target achievement calculations.
+  if (isModeledMake(row)) {
+    return null;
+  }
+
   const ours = numeric(row.our_value);
   const target = numeric(row.target);
   const preference = direction(row.metric);
@@ -420,14 +442,16 @@ function targetResult(row) {
 
 // Create a comparison chart for each metric.
 function createChart(row) {
+  const modeledMake = isModeledMake(row);
+
   const data = [
     {
-      label: "Incumbent",
+      label: modeledMake ? "Reference" : "Incumbent",
       value: numeric(row.incumbent_value),
       color: "#94a3b8"
     },
     {
-      label: "MPFN",
+      label: modeledMake ? "Simulated" : "MPFN",
       value: numeric(row.our_value),
       color: "#278254"
     },
@@ -470,14 +494,19 @@ function createChart(row) {
   `).join("");
 }
 
-// Create one dashboard card for every CSV row.
+
+ // Create one dashboard card for every CSV row.
 function createCard(row, index) {
   const result = targetResult(row);
+  const modeledMake = isModeledMake(row);
 
   let status = "Awaiting data";
   let statusClass = "pending";
 
-  if (result === true) {
+  if (modeledMake) {
+    status = "Modeled scenario — pilot validation required";
+    statusClass = "pending";
+  } else if (result === true) {
     status = "Target achieved";
     statusClass = "good";
   } else if (result === false) {
@@ -497,7 +526,50 @@ function createCard(row, index) {
   ).toLowerCase().replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-  const id = anchor + "-" + (index + 1);
+  // Preserve the existing MAKE metric's direct link.
+  const id = modeledMake
+    ? "make-yield-" + (index + 1)
+    : anchor + "-" + (index + 1);
+
+  const makeEvidence = modeledMake ? `
+    <div class="source">
+
+      <p>
+        <strong>Evidence classification:</strong>
+        The incumbent value is a vendor-reported
+        industry reference threshold, not measured
+        competitor performance. MPFN's starting yield
+        is simulated, and its target requires pilot
+        validation.
+      </p>
+
+      <p>
+        <strong>Real-world technology evidence:</strong>
+        Olam Food Ingredients reported a 6.5% yield
+        improvement following implementation of
+        Braincube's digital twin and intelligent
+        process optimization technology.
+      </p>
+
+      <p>
+        This is a vendor-reported improvement.
+        Absolute starting and ending yields were
+        not disclosed. The case study does not
+        establish MPFN's simulated or target yield.
+      </p>
+
+      <p>
+        <strong>Reference threshold source:</strong>
+        <a href="https://www.poultry.care/blog/understanding-feed-mill-yield-percentage-and-how-to-match-industry-standards/"
+           target="_blank"
+           rel="noopener noreferrer">
+          PoultryCare — Feed Mill Yield
+        </a>
+        (Vendor publication, April 24, 2025)
+      </p>
+
+    </div>
+  ` : "";
 
   return `
     <article class="metric-card" id="${id}">
@@ -516,17 +588,31 @@ function createCard(row, index) {
       <div class="values">
 
         <div class="value-box">
-          <span class="label">Incumbent Benchmark</span>
+          <span class="label">
+            ${modeledMake
+              ? "Incumbent Reference Threshold"
+              : "Incumbent Benchmark"}
+          </span>
           <strong>
             ${escapeHTML(formatValue(row.incumbent_value, row.unit))}
           </strong>
+          ${modeledMake
+            ? '<span class="label">Vendor-reported threshold</span>'
+            : ""}
         </div>
 
         <div class="value-box">
-          <span class="label">MPFN Performance</span>
+          <span class="label">
+            ${modeledMake
+              ? "MPFN Simulated Yield"
+              : "MPFN Performance"}
+          </span>
           <strong>
             ${escapeHTML(formatValue(row.our_value, row.unit))}
           </strong>
+          ${modeledMake
+            ? '<span class="label">Illustrative starting condition</span>'
+            : ""}
         </div>
 
         <div class="value-box">
@@ -534,21 +620,34 @@ function createCard(row, index) {
           <strong>
             ${escapeHTML(formatValue(row.target, row.unit))}
           </strong>
+          ${modeledMake
+            ? '<span class="label">Proposed pilot objective</span>'
+            : ""}
         </div>
 
       </div>
 
       ${createChart(row)}
 
+      ${makeEvidence}
+
       <div class="source">
 
         <p>
-          <strong>Benchmark company:</strong>
+          <strong>
+            ${modeledMake
+              ? "Technology example:"
+              : "Benchmark company:"}
+          </strong>
           ${escapeHTML(row.real_company || "Not available")}
         </p>
 
         <p>
-          <strong>As of:</strong>
+          <strong>
+            ${modeledMake
+              ? "Case study publication date:"
+              : "As of:"}
+          </strong>
           ${escapeHTML(row.as_of || "Not available")}
         </p>
 
@@ -557,7 +656,9 @@ function createCard(row, index) {
             ? `<a href="${escapeHTML(source)}"
                   target="_blank"
                   rel="noopener noreferrer">
-                 View benchmark source
+                 ${modeledMake
+                   ? "View vendor-reported technology case study"
+                   : "View benchmark source"}
                </a>`
             : "Benchmark source not available"}
         </p>
@@ -572,7 +673,6 @@ function createCard(row, index) {
   `;
 }
 
-// Load and display the team's performance data.
 async function loadDashboard() {
   const dashboard = document.getElementById("dashboard");
 
