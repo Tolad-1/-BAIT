@@ -1,12 +1,15 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minnesota Precision Feed Network</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minnesota Precision Feed Network</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <header>
   <div class="wrap">
     <p class="eyebrow" id="eyebrow">OPMT 375 Supply Lab</p>
@@ -14,17 +17,18 @@
     <p class="tagline" id="tagline"></p>
   </div>
 </header>
+
 <main class="wrap">
+
+  <!-- Company identity loaded from team.json -->
+
   <section>
     <h2>About MPFN</h2>
     <p id="about"></p>
   </section>
-  
-<main class="wrap">
-  <section>
-    <h2>About MPFN</h2>
-    <p id="about"></p>
-  </section>
+
+
+  <!-- Buyer positioning and competitive differentiation -->
 
   <section>
     <h2>Why Choose MPFN?</h2>
@@ -61,96 +65,119 @@
     </p>
   </section>
 
-  <section>
-    <h2>Animal Feed Products</h2>
-    <div id="catalog" class="cards"></div>
-  </section>
+
+  <!-- Product catalog loaded from catalog.json -->
 
   <section>
     <h2>Animal Feed Products</h2>
     <div id="catalog" class="cards"></div>
   </section>
+
+
+  <!-- Existing customer ordering functionality -->
+
   <section>
     <h2>Request a Feed Order</h2>
     <p id="how"></p>
-    <p><a id="contact" class="button" href="#">Contact us</a></p>
+
+    <p>
+      <a id="contact" class="button" href="#">
+        Contact us
+      </a>
+    </p>
   </section>
+
+
+  <!-- Team information loaded from team.json -->
+
   <section>
     <h2>Supply Chain Leadership Team</h2>
     <ul id="members" class="members"></ul>
   </section>
+
+
+  <!-- Team SCOR performance dashboard -->
+
   <section>
-  <h2>Supply Chain Performance</h2>
+    <h2>Supply Chain Performance</h2>
 
- 
-<p>
-  Evaluate MPFN's proposed competitive capabilities
-  through supply chain performance metrics,
-  industry reference benchmarks, real-world
-  technology examples, and operational targets.
-  Our dashboard distinguishes reported evidence
-  from modeled performance and proposed objectives
-  where applicable.
-</p>
+    <p>
+      Evaluate MPFN's proposed competitive capabilities
+      through supply chain performance metrics,
+      industry reference benchmarks, real-world
+      technology examples, and operational targets.
+      Our dashboard distinguishes reported evidence
+      from modeled performance and proposed objectives
+      where applicable.
+    </p>
 
-
-  <p>
-    <a class="button" href="student/dashboard/index.html">
-      View Performance Dashboard
-    </a>
-  </p>
-</section>
-  
-<section id="capabilities">
-  <h2>Our Supply Chain Capabilities</h2>
-
-  
-<p>
-  From ingredient sourcing to finished-feed
-  manufacturing, delivery planning, and customer
-  service, MPFN's proposed digital capabilities
-  work together to support reliable feed supply,
-  consistent product quality, and responsive
-  customer service.
-</p>
+    <p>
+      <a class="button" href="student/dashboard/index.html">
+        View Performance Dashboard
+      </a>
+    </p>
+  </section>
 
 
+  <!-- Individual SCOR capability pages -->
 
-<p>
-  <a class="button" href="students/izzyvick/checkpoint-c.html">
-    MAKE — Production Yield Optimization
-  </a>
-</p>
+  <section id="capabilities">
+    <h2>Our Supply Chain Capabilities</h2>
 
-<p>
-  <a class="button" href="students/blake-osbahr/index.html">
-    SOURCE — Automated Supplier Follow-Ups
-  </a>
-</p>
+    <p>
+      From ingredient sourcing to finished-feed
+      manufacturing, delivery planning, and customer
+      service, MPFN's proposed digital capabilities
+      work together to support reliable feed supply,
+      consistent product quality, and responsive
+      customer service.
+    </p>
 
-<p>
-  <a class="button" href="students/tas-olad/index.html">
-    DELIVER — Workforce and Delivery Readiness
-  </a>
-</p>
+    <p>
+      <a class="button" href="students/izzyvick/checkpoint-c.html">
+        MAKE — Production Yield Optimization
+      </a>
+    </p>
 
-<p>
-  <a class="button" href="student/abby-farrell/capabilities%20(1).html">
-    RETURN — Automated Return Processing
-  </a>
-</p>
+    <p>
+      <a class="button" href="students/blake-osbahr/index.html">
+        SOURCE — Automated Supplier Follow-Ups
+      </a>
+    </p>
+
+    <p>
+      <a class="button" href="students/tas-olad/index.html">
+        DELIVER — Workforce and Delivery Readiness
+      </a>
+    </p>
+
+    <p>
+      <a class="button" href="student/abby-farrell/capabilities%20(1).html">
+        RETURN — Automated Return Processing
+      </a>
+    </p>
+
+  </section>
 
 
-</section>
+  <!-- Existing JavaScript error display -->
 
   <p class="err" id="err"></p>
+
 </main>
+
+
 <footer class="wrap small">
   Minnesota Precision Feed Network |
   OPMT 375 Supply Lab |
   Page content comes from <code>team.json</code>
   and <code>catalog.json</code> in this repo.
 </footer>
+
+
+<!-- Existing dynamic website functionality -->
+
 <script src="app.js"></script>
+
 </body>
 </html>
