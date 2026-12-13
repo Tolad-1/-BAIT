@@ -411,6 +411,13 @@ function isModeledMake(row) {
 }
   // Compare MPFN performance against its target.
 function targetResult(row) {
+
+  // Simulated MAKE performance is not eligible
+  // for actual target achievement calculations.
+  if (isModeledMake(row)) {
+    return null;
+  }
+
   const ours = numeric(row.our_value);
   const target = numeric(row.target);
   const preference = direction(row.metric);
