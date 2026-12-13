@@ -403,7 +403,13 @@ function direction(metric) {
   return null;
 }
 
-// Compare MPFN performance against its target.
+// Identify Izzy's modeled MAKE performance.
+// This scenario is illustrative, not an achieved operating result.
+function isModeledMake(row) {
+  return row.pillar.trim().toLowerCase() === "make" &&
+         row.owner.trim().toLowerCase() === "izzy";
+}
+  // Compare MPFN performance against its target.
 function targetResult(row) {
   const ours = numeric(row.our_value);
   const target = numeric(row.target);
